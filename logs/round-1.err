@@ -1,0 +1,3 @@
+[claude-code:unrecognized_model] {"model":"MiniMax-M3.1-Flash[1m]","query_source":"sdk"}
+[claude-code:unrecognized_model] {"model":"MiniMax-M2.7-highspeed","query_source":"web_fetch_apply"}
+exit 0

@@ -1,0 +1,19 @@
+继续：第 3 轮，重新核价 + 修手机布局 + 重拍截图。规则不变：只用 Write/Edit 写文件，不打印或回显任何密钥，不运行 env/printenv/echo，不装包（不用 npm/npx），禁止任何 makefun submit，不要打包 bundle，不读取其他 makefun-* 目录或其他参赛作品，不启动子代理，不改写历史（只新增 commit，不 amend/rebase）。
+
+背景：RULES.txt 的 Finalist review 规定，“a deal whose price is an earlier sale's, shown by its store or source only from before the competition opened, is stale”，前 10 名会被人工核对并因编造或过期折扣取消资格。比赛开放于 2026-11-27 00:42 UTC。
+
+(a) 重新核价。app/data/deals.json 里 sourceType 为 deal-source 的 21 条，来源是 11/25–26 发布的汇总页。逐条处理：
+ 1. 优先用 WebFetch 打开该店自己的商品页（url）读当前售价和原价；读到了就把 sourceType 改为 store、sourceUrl 改为商品页、更新 price/wasPrice/discountPct/save（如有变化）和 checkedAt（实际读取时间，UTC）。
+ 2. 店铺页打不开（403/人机验证等）时，用 WebSearch/WebFetch 找一个 2026-11-27 00:42 UTC 之后发布或更新、写明该店铺并链接同一商品的来源（例如当天更新的黑五直播/汇总页，页面上要能看到 11/27 的更新时间或日期），读价后更新 sourceUrl、checkedAt 和价格。
+ 3. 两者都确认不了 11/27 当天仍有效的，删除该条。
+ 另外 20 条店铺页条目也请快速重开一遍，刷新 checkedAt；价格变了就更新，下架或失效就删除。
+ 若删除后总数低于 30，补充新的、在 11/27 当天于店铺页（或 11/27 更新的写明店铺的来源）实际读到价格的折扣，尽量增加店铺多样性（例如 Best Buy、Walmart、Lowe's、Newegg、Costco、品牌官网），字段和信号规则与第 1 轮相同，不得编造。目标 30–40 条。
+ 改完更新 generatedAt 和 checkedNote（如实说明多少条读自店铺页、多少条读自 11/27 当天的来源），重新生成 app/data/deals.js，并用 node 内联脚本校验：字段齐全、https、discountPct == round((wasPrice-price)/wasPrice*100)、save == wasPrice-price、id 不重复、所有 checkedAt ≥ 2026-11-27T00:42Z、所有 sourceType=deal-source 的来源确实是 11/27 更新的。站点头部的统计（条数/店数/品类数/核价时间范围）要随数据自动更新。
+
+(b) 修手机布局：390 宽时排序下拉被截断成 “Best first (scor”，信号图例只露出一项。让手机上的店铺/排序控件各占一行或缩短选项文字使其完整显示；信号图例在手机上换行显示全部四种（New low / Strong price / Routine sale / Inflated discount）及其一句说明。桌面布局不要变差。
+
+(c) 用 tools/shoot.mjs 重拍 3–4 张截图（同样的约束：每张 ≤ 256 KiB、长边 ≤ 1280、短边 ≥ 360，文件名只用字母数字 . _ -，按名字排序第一张为封面）。查看任何图片之前先用 file 和 sips 确认是合法 PNG/JPEG 且尺寸正确，再用 Read 看图，确认字段完整、手机图里排序框和四种信号图例完整可见，没有空白或错位。
+
+(d) 运行 MAKEFUN_OUTPUT_DIR=.build/out 与 .build/out2 各一次 node main.ts，比对所有文件 sha256 相同；然后运行 node .kit/cli/makefun.mjs check（不带 --transcripts）。分别 commit 数据更新、布局修复、截图。
+
+最后用中文简述：新的条数、店铺和品类分布；21 条汇总页条目各自的结果（改读店铺页 / 改用 11/27 来源 / 删除）的数量和名单；20 条店铺页条目刷新结果；新增条目；布局修复内容；每张截图文件名、格式、尺寸、字节；两次运行是否字节相同；check 结论；各 commit 哈希。

@@ -1,0 +1,19 @@
+HTTP/2 200 
+date: Fri, 27 Nov 2026 07:08:08 GMT
+content-type: application/gzip
+content-length: 16383435
+cache-control: no-store, no-transform
+content-disposition: attachment; filename="black-friday-deal-finder-01-kit.tar.gz"
+etag: "0d92328b9b72e9c389184ca1c3fc52a1a964c2858939d4cb8e62c11e55373b4a"
+vary: accept-encoding
+strict-transport-security: max-age=15552000
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-kit-sha256: 0d92328b9b72e9c389184ca1c3fc52a1a964c2858939d4cb8e62c11e55373b4a
+x-kit-tarball-sha256: df3b0601b6b7f0c8fcc510d36fd09844ed6d4b4fb5c927e33499d46e38de0470
+x-makefun-kit-served-level: 59
+cf-cache-status: BYPASS
+server: cloudflare
+cf-ray: a60f4cc6ee8035ca-LHR
+alt-svc: h3=":443"; ma=86400
+

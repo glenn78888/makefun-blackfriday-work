@@ -1,0 +1,3 @@
+# 模板，未运行。只在 Glenn 批准、并按既定流程临时拷入密钥后由 MakeFun 安排执行；交完 rm -P 删除密钥并 ls 确认。
+cd ~/makefun-blackfriday-work && source bin/env.sh
+node $MAKEFUN_KIT/cli/makefun.mjs submit --competition $SLUG --source $REPO --commit 2f7a10fbf277e7bc958f61e8c058237bc4c9141d --bundle /Users/a1/makefun-blackfriday-work/transcripts.tar.gz --title "Kindling: 40 Black Friday deals re-checked on 27 Nov at 12 stores" --keypair $MAKEFUN_KEYPAIR > logs/submit.log 2>&1

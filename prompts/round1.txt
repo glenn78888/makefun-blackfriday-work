@@ -1,0 +1,20 @@
+继续这个任务：为 make.fun 的 black-friday-deal-finder-01 做参赛作品（源码包，当前目录 /Users/a1/makefun-blackfriday 就是仓库，目前是空仓库：没有 commit，没有 LICENSE）。现在退出计划模式，开始动手。不要启动子代理（Task/Agent）。规则：只用 Write/Edit 写文件，不打印或回显任何密钥，不运行 env/printenv/echo，不装包（不用 npm/npx）；禁止任何 makefun submit，也不要打包 bundle；不要读取或复制 /Users/a1 下其他 makefun-* 目录或其他参赛作品的任何文件；不要把套件 starter/ 里的代码或折扣拷进仓库（可以读它了解布局）。公开套件在 /Users/a1/makefun-blackfriday/.kit（即 /Users/a1/makefun-blackfriday-work/kit）。
+
+第一步（写任何文件之前）：在仓库根目录运行
+  node /Users/a1/makefun-blackfriday/.kit/cli/makefun.mjs init --license MIT --wallet 3JF2BikMGHz88JaPoctBfmQYQgvYQ2sfK1tvmiyjDdSE
+（套件要求的源码包初始化：它会做 anchor commit、写入 LICENSE，并打印一行 makefun anchor <root sha> round <round>。先用 `node .kit/cli/makefun.mjs help init` 确认用法；若输出另有要求，按输出和 RULES.txt 办，并告诉我。）确认 git log 里有 anchor commit、LICENSE 是 MIT。.claude/、.kit、prompts 已被忽略，不要提交它们。
+
+第二步（本轮重点）：你自己上网查找、并逐条核对正在进行的黑五 / 网一真实折扣。今天是 2026-11-27（黑色星期五）。用 WebSearch 找候选，用 WebFetch 打开店铺商品页（或明确写出店铺名的折扣源页面）读价格。目标 30–40 条，覆盖至少 6 个品类（例如电视/显示、笔记本/电脑、耳机/音频、手机/平板/穿戴、游戏、智能家居、厨房/家电、工具、户外/运动、玩具等）和至少 6 家美国大型店铺（例如 Amazon、Best Buy、Walmart、Target、Home Depot、Costco、Lowe's、Newegg、品牌官网等）。每条必须有：
+ - 商品全名（含型号/容量等关键规格）、品类、店铺
+ - 店铺商品页 URL（https，指向该店的该商品）
+ - 售价、原价（店铺或来源标的 “was/list/regular” 价），由两者算出的折扣百分比（四舍五入为整数）和省下的金额，必须对得上
+ - 核价时间（UTC，ISO 8601，写你实际读取页面的时间，精确到分钟即可）
+ - 价格读自何处（source URL：店铺页本身，或写明店铺的折扣源页面）及来源类型（store / deal-source）
+ - 若有：优惠码、会员要求、限时、需凑单等条件
+ - “是否真折扣”的诚实信号：从 new-low（历史最低或接近最低）/ strong（明显好于平时）/ routine（常见促销价）/ inflated（原价可疑或被抬高）中选一个，并写一句依据（例如：价格历史页显示的此前最低价及日期、该原价是否长期并非实际售价、同款在其他店的价格对比）。依据只能写你查到的事实，查不到历史就如实写“无历史数据，仅按当前标价”并给 routine 或 strong 中更保守的一个。
+ - 若同一商品在两家店都查到，可都列出并标出谁更便宜（加分）。
+只收录你这次在页面上真的读到价格的条目；页面打不开、读不到价格、价格与说法不一致、或只有开赛前（2026-11-27 00:42 UTC 之前）的旧帖支持的，一律丢掉，并在最后报告里列出丢掉了哪些、为什么。不要编造任何商品、价格、链接、日期。不要用套件 starter 里的折扣。
+
+把核对好的数据写进 app/data/deals.json（只写数据，本轮先不写站点代码）：一个对象，含 checkedNote（一句话说明核价方法）、generatedAt（最后一次核价的 UTC 时间）和 deals 数组；每条字段用英文 key：id、title、brand、category、store、url、price、wasPrice、currency（USD）、discountPct、save、checkedAt、sourceUrl、sourceType、conditions（可空字符串）、signal、signalWhy。数值用数字。写完用 node 内联脚本校验：条数、每条字段齐全、url/sourceUrl 是 https、discountPct == round((wasPrice-price)/wasPrice*100)、save == wasPrice-price（保留两位）、没有重复 id。然后 commit（信息写清楚）。
+
+最后用中文简述：anchor 那一行（makefun anchor … 原样）、各 commit 哈希、LICENSE 类型、收录条数、品类和店铺分布、signal 分布、丢掉的条目及原因、核价用的主要来源网站。

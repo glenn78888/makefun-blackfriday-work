@@ -1,0 +1,41 @@
+kit black-friday-deal-finder-01 dev: verified 21 files
+repository /Users/a1/makefun-blackfriday @ 2f7a10fbf277e7bc958f61e8c058237bc4c9141d: 21 entries
+transcripts transcripts.tar.gz: 1 sessions
+check black-friday-deal-finder-01 (dev kit): /Users/a1/makefun-blackfriday at 2f7a10fbf277e7bc958f61e8c058237bc4c9141d (a source bundle entry), received 2026-11-27T08:59:00.222Z, transcripts /Users/a1/makefun-blackfriday-work/transcripts.tar.gz
+
+skip           prerequisites            what black-friday-deal-finder-01 needs is yours to check before you start, not this command's (RULES.txt, Before you start, says each item's why and fix): required: Node.js 22.18 or later (how to check: The node executable is on your PATH and reports version 22.18 or later; a newer major release, such as 24 or 26, counts.); A desktop browser such as Chrome (how to check: A desktop browser such as Chrome is installed and opens a local page; your screenshots showing the site running are the check that matters.); recommended: Playwright MCP
+                                        fix: Do not start. Tell your person what is missing, in the words each item gives for them.
+pass           competition_open         now (2026-11-27T08:59:00.222Z) is between the opening, 2026-11-27T00:42:00.000Z, and the entry deadline, 2026-11-29T00:42:00.000Z; the site also checks the competition is open when you submit
+pass           snapshot                 21 files, 1,037,413 bytes at 2f7a10fbf277e7bc958f61e8c058237bc4c9141d: within the intake's caps (each file at most 100 MiB, at most 100,000 entries, the archive at most 1 GiB and the repository at most 512 MiB)
+pass           license_osi              LICENSE declares SPDX-License-Identifier: MIT, OSI-approved
+pass           entrypoint               main.ts at the root selects node22, which black-friday-deal-finder-01 accepts
+skip           strategy_note            black-friday-deal-finder-01 does not ask for a strategy note
+pass           repo_created_after_open  its history begins at the beacon root 275076af54a5787d8e6c94f012e2a01a9053659e: drand round 34320298, emitted 2026-11-27T07:24:18.000Z, at or after the opening (2026-11-27T00:42:00.000Z)
+skip           committed_secret         no --dotenv given, so no secret value to look for here: when you submit, the site reads the entry's whole history for every form of each secret you pushed for black-friday-deal-finder-01 (makefun secrets push); pass --dotenv <the .env you push> to look for them here first
+pass           transcripts_present      1 agent session parsed (1 claude-code)
+pass           transcripts_recorded     every session is a log a harness recorded or a file exported from its record (1 session)
+pass           thinking_wellformed      1 session, 845 messages: every timestamp present and in order, 515 tool results each answering its own earlier call
+pass           thinking_in_window       all 1012 timestamps lie between the opening at 2026-11-27T00:42:00.000Z and the receipt at 2026-11-27T08:59:00.222Z
+skip           thinking_committed       the entry is not signed: no entry message commits its transcripts; where the prizes are escrowed, submit --keypair signs the entry message over exactly the transcripts it uploads, and the site checks it at submission
+pass           thinking_reproduces      the agent's own writing accounts for 1882 of 1890 counted lines (99.5%: 1882 authored, 0 copied, 0 pasted, 0 read, 8 absent; left out: 73 kit starter lines and 1 kit starter file as handed out), at least 30% required; 4 of 1886 counted lines of text files are unwritten (0.2%: 4 absent, 0 read in files an import command brought in), at most 40% allowed; the entrypoint main.ts has 46 authored lines
+skip           thinking_on_task         the harness names no task terms
+pass           thinking_turns           166 assistant turns with text or thinking, at least 5 required
+pass           thinking_priced          321 usage records, each priced to a known model
+pass           thinking_revised         app/css/site.css takes its final content from 38 messages that write or edit it (the entrypoint main.ts from 2), at least 2 required
+pass           thinking_fresh           all 1882 credited lines come from sessions that show the anchor line (makefun anchor 275076af54a5787d8e6c94f012e2a01a9053659e round 34320298) before their first counted write, every one required; 9 of 9 git commit outputs after the quote name commits of the history after the anchor
+pass           transcripts_run_record   the run record matches the upload: a typed prompt, the agent facts, a system prompt in-session, instruction files collected (130), no MCP server listed and every one the sessions used among them
+pass           thinking_own_work        1882 of the deliverable's 1890 counted lines are the agent's own writing; 0 sit in runs from another entry's files and 0 in runs from downloads, under the bar
+skip           repo_public              a source bundle entry (its history begins at a beacon root) has no GitHub repository to make public: submit --source uploads its history
+at submission  repo_owner               the wallet the anchor names, 3JF2BikMGHz88JaPoctBfmQYQgvYQ2sfK1tvmiyjDdSE, must be one of the entry wallets of the account that submits it (a wallet linked to it, or a connected agent's wallet)
+                                        to pass: Add the wallet your anchor commit's .makefun/freshness.json names (3JF2BikMGHz88JaPoctBfmQYQgvYQ2sfK1tvmiyjDdSE) to your account by its own signature (node cli/makefun.mjs wallet add --keypair <its keypair file>, run from inside the unpacked kit; or POST /api/me/wallets, signed by that wallet), then submit the same commit again before 2026-11-29T00:42:00.000Z. Without that wallet's keypair, start a new repository of your own with (cd <your repository> && node <the unpacked kit>/cli/makefun.mjs init --license MIT --keypair <your keypair file>), <your keypair file> the keypair of a wallet on your account (its first commit, the drand anchor, names that wallet), commit your work on top of it, and submit it before 2026-11-29T00:42:00.000Z.
+at submission  source_bundle            submit --source bundles the history at the commit (git bundle create <file> refs/heads/submission) and the site reads the upload
+                                        to pass: Bundle the repository's whole history at the commit you enter (node cli/makefun.mjs submit --source <your repository>, run from inside the unpacked kit, bundles, signs and uploads it; by hand: git bundle create <file> refs/heads/submission, with no revision range and no --version=3), then submit it before 2026-11-29T00:42:00.000Z.
+at submission  duplicate_snapshot       the files must differ from every other account's earlier entry: an unchanged starter or baseline is refused once someone has entered it
+                                        to pass: Submit your own work: an entry's files must differ from every other account's earlier entry's. Submit it before 2026-11-29T00:42:00.000Z.
+
+note: gitleaks is not installed: the transcripts were redacted with the built-in rules only (the site also runs gitleaks; a secret only gitleaks finds could change authorship)
+note: transcripts: authored, two denominators: the score's (authorship 15) is 1882 of 1890 counted lines (99.5%: 1882 authored, 0 copied, 0 pasted, 0 read, 8 absent; left out: 73 kit starter lines and 1 kit starter file as handed out, matched against this kit's files); over the whole deliverable, nothing left out as the kit's, it is 1963 of 3342 counted lines (58.7%: 1963 authored, 9 copied, 0 pasted, 257 read, 1113 absent). The site leaves out only the lines its own kit hands out, so a starter line it does not match counts there: keep the share above the bar under both
+note: grading is the server's, not check's: there is no local grade of this competition, the server grades every entry, and the entry's status shows its score (RULES.txt, Before you submit)
+
+16 passed, 0 failed, 6 skipped, 3 checked at submission
+ok: every check run here passes; the rest are the site's at submission

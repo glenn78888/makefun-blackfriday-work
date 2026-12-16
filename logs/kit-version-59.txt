@@ -1,0 +1,4 @@
+0.1.0 (kit level 59, build 135b8a8b66ec)
+fetched: https://make.fun/c/black-friday-deal-finder-01/kit
+kit.tgz sha256: df3b0601b6b7f0c8fcc510d36fd09844ed6d4b4fb5c927e33499d46e38de0470
+when: 2026-11-27 11:08:11 +0400
